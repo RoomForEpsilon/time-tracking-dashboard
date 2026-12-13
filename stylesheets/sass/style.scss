@@ -1,0 +1,86 @@
+@font-face {
+    font-family: Rubik;
+    src: url(../../fonts/Rubik/Rubik-VariableFont_wght.ttf);
+    font-weight: 300 500;
+    font-display: swap;
+}
+
+
+// Colors
+$white: #ffffff;
+$black: #000000;
+
+$navy-950: #0e1323;
+$navy-900: #1c204b;
+$navy-800: #33397a;
+$navy-200: #bbc0ff;
+
+$orange-300: #ff8b64;
+
+$purple-700: #7335d2;
+$purple-600: #5747ea;
+$purple-500: #7078c9;
+
+$blue-300: #55c2e6;
+
+$pink-400: #ff5e7d;
+$green-400: #4bcf82;
+$yellow-300: #f1c75b;
+$grey-200: #d8d8d8;
+
+// Typography
+.text-preset-1 {
+    font-family: Rubik, sans-serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    line-height: calc(66 / 56);
+    letter-spacing: 0;
+}
+
+.text-preset-2 {
+    font-family: Rubik, sans-serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    line-height: calc(47 / 40);
+    letter-spacing: 0;
+}
+
+.text-preset-3 {
+    font-family: Rubik, sans-serif;
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: calc(38 / 32);
+    letter-spacing: 0;
+}
+
+.text-preset-4 {
+    font-family: Rubik, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: calc(28 / 24);
+    letter-spacing: 0;
+}
+
+.text-preset-5-medium {
+    font-family: Rubik, sans-serif;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: calc(21 / 18);
+    letter-spacing: 0;
+}
+
+.text-preset-5-regular {
+    font-family: Rubik, sans-serif;
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: calc(21 / 18);
+    letter-spacing: 0;
+}
+
+.text-preset-6 {
+    font-family: Rubik, sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: calc(18 / 15);
+    letter-spacing: 0;
+}
