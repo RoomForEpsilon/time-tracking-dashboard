@@ -3,75 +3,185 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
-
+  <link rel="stylesheet" href="/stylesheets/css/style.css">
   <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
   
   <title>Frontend Mentor | Time tracking dashboard</title>
-
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 0.6875rem; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
 </head>
 <body>
+  <main>
+    <div class="user-profile card">
+      <div class="user-profile-header">
+        <img 
+          src="./images/image-jeremy.png" 
+          alt="" 
+          width="234" 
+          height="234"
+          class="user-avatar">
+        <div class="user-profile-info-container">
+          <span class="user-profile-info-label text-preset-6">Report for</span>
+          <span class="user-profile-info-name text-preset-4">Jeremy Robson</span>
+        </div>
+      </div>
+      <ul class="frequency-container">
+        <li class="text-preset-5-regular not-focused-text">Daily</li>
+        <li class="text-preset-5-regular">Weekly</li>
+        <li class="text-preset-5-regular not-focused-text">Monthly</li>
+      </ul>
+    </div>
+    <!-- Start of Activity Cards -->
+    <div class="activity-card-container">
+      <!-- Work Card -->
+      <div id="work-card" class="activity-card card">
+        <div class="activity-card-decoration"></div>
+        <div class="activity-card-body">
+          <div class="activity-card-header">
+            <div class="activity-card-title text-preset-5-medium">Work</div>
+            <img src="./images/icon-ellipsis.svg" width="21" height="5" alt="">
+          </div>
+          <div class="activity-card-stats">
+            <div class="daily" hidden>
+              <span class="activity-amount">5hrs</span> <!-- daily -->
+              <span class="previous-activity-amount">Previous - 7hrs</span> <!-- daily -->
+            </div>
+            <div class="weekly">
+              <span class="activity-amount text-preset-3">32hrs</span> <!-- weekly -->
+              <span class="previous-activity-amount text-preset-6">Previous - 36hrs</span> <!-- weekly -->
+            </div>
+            <div class="monthly" hidden>
+              <span class="activity-amount">103hrs</span> <!-- monthly -->
+              <span class="previous-activity-amount">Previous - 128hrs</span> <!-- monthly --> 
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Play Card -->
+      <div id="play-card" class="activity-card card">
+        <div class="activity-card-decoration"></div>
+        <div class="activity-card-body">
+          <div class="activity-card-header">
+            <div class="activity-card-title text-preset-5-medium">Play</div>
+            <img src="./images/icon-ellipsis.svg" width="21" height="5" alt="">
+          </div>
+          <div class="activity-card-stats">
+            <div class="daily" hidden>
+              <span class="activity-amount">1hr</span> <!-- daily -->
+              <span class="previous-activity-amount">Previous - 2hrs</span> <!-- daily -->
+            </div>
+            <div class="weekly">
+              <span class="activity-amount text-preset-3">10hrs</span> <!-- weekly -->
+              <span class="previous-activity-amount text-preset-6">Previous - 8hrs</span> <!-- weekly -->
+            </div>
+            <div class="monthly" hidden>
+              <span class="activity-amount">23hrs</span> <!-- monthly -->
+              <span class="previous-activity-amount">Previous - 29hrs</span> <!-- monthly -->
+            </div>
+          </div>
+        </div>
+      </div>
 
-  Report for
-  Jeremy Robson
+      <!-- Study Card -->
+      <div id="study-card" class="activity-card card">
+        <div class="activity-card-decoration"></div>
+        <div class="activity-card-body">
+          <div class="activity-card-header">
+            <div class="activity-card-title text-preset-5-medium">Study</div>
+            <img src="./images/icon-ellipsis.svg" width="21" height="5" alt="">
+          </div>
+          <div class="activity-card-stats">
+            <div class="daily" hidden>
+              <span class="activity-amount">0hrs</span> <!-- daily -->
+              <span class="previous-activity-amount">Previous - 1hr</span> <!-- daily -->
+            </div>
+            <div class="weekly">
+              <span class="activity-amount text-preset-3">4hrs</span> <!-- weekly -->
+              <span class="previous-activity-amount text-preset-6">Previous - 7hrs</span> <!-- weekly -->
+            </div>
+            <div class="monthly" hidden>
+              <span class="activity-amount">13hrs</span> <!-- monthly -->
+              <span class="previous-activity-amount">Previous - 19hrs</span> <!-- monthly -->
+            </div>
+          </div>
+        </div>
+      </div>
 
-  Daily
-  Weekly
-  Monthly
+      <!-- Exercise Card -->
+      <div id="exercise-card" class="activity-card card">
+        <div class="activity-card-decoration"></div>
+        <div class="activity-card-body">
+          <div class="activity-card-header">
+            <div class="activity-card-title text-preset-5-medium">Exercise</div>
+            <img src="./images/icon-ellipsis.svg" width="21" height="5" alt="">
+          </div>
+          <div class="activity-card-stats">
+            <div class="daily" hidden>
+              <span class="activity-amount">1hr</span> <!-- daily -->
+              <span class="previous-activity-amount">Previous - 1hr</span> <!-- daily -->
+            </div>
+            <div class="weekly">
+              <span class="activity-amount text-preset-3">4hrs</span> <!-- weekly -->
+              <span class="previous-activity-amount text-preset-6">Previous - 5hrs</span> <!-- weekly -->
+            </div>
+            <div class="monthly" hidden>
+              <span class="activity-amount">11hrs</span> <!-- monthly -->
+              <span class="previous-activity-amount">Previous - 18hrs</span> <!-- monthly -->
+            </div>
+          </div>
+        </div>
+      </div>
 
-  Work
-  5hrs <!-- daily -->
-  Previous - 7hrs <!-- daily -->
-  32hrs <!-- weekly -->
-  Previous - 36hrs <!-- weekly -->
-  103hrs <!-- monthly -->
-  Previous - 128hrs <!-- monthly -->
+      <!-- Social Card -->
+      <div id="social-card" class="activity-card card">
+        <div class="activity-card-decoration"></div>
+        <div class="activity-card-body">
+          <div class="activity-card-header">
+            <div class="activity-card-title text-preset-5-medium">Social</div>
+            <img src="./images/icon-ellipsis.svg" width="21" height="5" alt="">
+          </div>
+          <div class="activity-card-stats">
+            <div class="daily" hidden>
+              <span class="activity-amount">1hr</span> <!-- daily -->
+              <span class="previous-activity-amount">Previous - 3hrs</span> <!-- daily -->
+            </div>
+            <div class="weekly">
+              <span class="activity-amount text-preset-3">5hrs</span> <!-- weekly -->
+              <span class="previous-activity-amount text-preset-6">Previous - 10hrs</span> <!-- weekly -->
+            </div>
+            <div class="monthly" hidden>
+              <span class="activity-amount">21hrs</span> <!-- monthly -->
+              <span class="previous-activity-amount">Previous - 23hrs</span> <!-- monthly -->
+            </div>
+          </div>
+        </div>
+      </div>
 
-  Play
-  1hr <!-- daily -->
-  Previous - 2hrs <!-- daily -->
-  10hrs <!-- weekly -->
-  Previous - 8hrs <!-- weekly -->
-  23hrs <!-- monthly -->
-  Previous - 29hrs <!-- monthly -->
-
-  Study
-  0hrs <!-- daily -->
-  Previous - 1hr <!-- daily -->
-  4hrs <!-- weekly -->
-  Previous - 7hrs <!-- weekly -->
-  13hrs <!-- monthly -->
-  Previous - 19hrs <!-- monthly -->
-
-  Exercise
-  1hr <!-- daily -->
-  Previous - 1hr <!-- daily -->
-  4hrs <!-- weekly -->
-  Previous - 5hrs <!-- weekly -->
-  11hrs <!-- monthly -->
-  Previous - 18hrs <!-- monthly -->
-
-  Social
-  1hr <!-- daily -->
-  Previous - 3hrs <!-- daily -->
-  5hrs <!-- weekly -->
-  Previous - 10hrs <!-- weekly -->
-  21hrs <!-- monthly -->
-  Previous - 23hrs <!-- monthly -->
-
-  Self Care
-  0hrs <!-- daily -->
-  Previous - 1hr <!-- daily -->
-  2hrs <!-- weekly -->
-  Previous - 2hrs <!-- weekly -->
-  7hrs <!-- monthly -->
-  Previous - 11hrs <!-- monthly -->
-
-  
+      <!-- Self Care Card -->
+      <div id="self-care-card" class="activity-card card">
+        <div class="activity-card-decoration"></div>
+        <div class="activity-card-body">
+          <div class="activity-card-header">
+            <div class="activity-card-title text-preset-5-medium">Self Care</div>
+            <img src="./images/icon-ellipsis.svg" width="21" height="5" alt="">
+          </div>
+          <div class="activity-card-stats">
+            <div class="daily" hidden>
+              <span class="activity-amount">0hrs</span> <!-- daily -->
+              <span class="previous-activity-amount">Previous - 1hr</span> <!-- daily -->
+            </div>
+            <div class="weekly">
+              <span class="activity-amount text-preset-3">2hrs</span> <!-- weekly -->
+              <span class="previous-activity-amount text-preset-6">Previous - 2hrs</span> <!-- weekly -->
+            </div>
+            <div class="monthly" hidden>
+              <span class="activity-amount">7hrs</span> <!-- monthly -->
+              <span class="previous-activity-amount">Previous - 11hrs</span> <!-- monthly -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
   <footer class="attribution">
     Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
     Coded by <a href="#">Your Name Here</a>.
