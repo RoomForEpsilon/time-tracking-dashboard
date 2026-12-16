@@ -37,13 +37,26 @@ $TABLET_MAX_WIDTH: 1024px;
     box-sizing: border-box;
 }
 
-// Typography
-.text-preset-1 {
+@mixin textPreset1Mixin {
     font-family: Rubik, sans-serif;
     font-size: 3.5rem;
     font-weight: 300;
     line-height: calc(66 / 56);
+    letter-spacing: 0; 
+}
+
+@mixin textPreset3Mixin {
+    font-family: Rubik, sans-serif;
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: calc(38 / 32);
     letter-spacing: 0;
+
+}
+
+// Typography
+.text-preset-1 {
+    @include textPreset1Mixin();
 }
 
 .text-preset-2 {
@@ -55,11 +68,7 @@ $TABLET_MAX_WIDTH: 1024px;
 }
 
 .text-preset-3 {
-    font-family: Rubik, sans-serif;
-    font-size: 2rem;
-    font-weight: 300;
-    line-height: calc(38 / 32);
-    letter-spacing: 0;
+    @include textPreset3Mixin();
 }
 
 .text-preset-4 {
@@ -92,6 +101,13 @@ $TABLET_MAX_WIDTH: 1024px;
     font-weight: 400;
     line-height: calc(18 / 15);
     letter-spacing: 0;
+}
+
+.activity-text-preset {
+    @include textPreset1Mixin();
+    @media ($MOBILE_MAX_WIDTH < width) {
+        @include textPreset3Mixin();
+    }
 }
 
 body,
@@ -158,15 +174,11 @@ $avatarSideLength: clamp(
     color: $purple-500;
 }
 
-.activity-card-container {
-    display: flex;
-    flex-direction: column;
-    padding-top: 1.5rem;
-    gap: 1.5rem;
-    width: 100%;
-}
-
 $InverseTallCardAspectRation: calc(160 / 327);
+
+.activity-card {
+    margin: 1.5rem auto;
+}
 
 .activity-card-decoration {
     width: 100%;
@@ -185,10 +197,11 @@ $InverseTallCardAspectRation: calc(160 / 327);
 }
 
 .activity-card-header,
-.activity-card-stats * {
+.activity-card-stats > * {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: .5rem;
 }
 
 .activity-card-stats *[hidden] {
@@ -199,59 +212,139 @@ $InverseTallCardAspectRation: calc(160 / 327);
     color: $navy-200;
 }
 
-$backgroundImgPosition:top -10px right 15px; 
-// .activity-card {
-//     background: linear-gradient(
-//         $orange-300 50%,
-//         $navy-900 50%
-//     );
-// }
+$backgroundImgPosition: top -.45rem right 1rem; 
 
 #work-card {
     background-color: $orange-300;
-    background-image: url(../../images/icon-work.svg);
-    background-position: $backgroundImgPosition; 
+    background-image: 
+        url(../../images/icon-work.svg),
+        linear-gradient($orange-300 50%, $navy-900 50%);
+    background-position: 
+        $backgroundImgPosition, 
+        center; 
+    background-size: 3.6rem 3.6rem;
     background-repeat: no-repeat;
-    
-    .activity-card-decoration{
-        background-color: var(--activity-color);
-    }
 }
 
 #play-card {
     background-color: $blue-300;
-    background-image: url(../../images/icon-play.svg);
-    background-position: $backgroundImgPosition; 
+    background-image: 
+        url(../../images/icon-play.svg),
+        linear-gradient($blue-300 50%, $navy-900 50%);
+    background-position: 
+        $backgroundImgPosition, 
+        center;
+    background-size: 3.6rem 3.6rem; 
     background-repeat: no-repeat; 
 }
 
 #study-card {
     background-color: $pink-400;
-    background-image: url(../../images/icon-study.svg);
-    background-position: $backgroundImgPosition; 
+    background-image:
+        url(../../images/icon-study.svg),
+        linear-gradient($pink-400 50%, $navy-900 50%);
+    background-position:
+        $backgroundImgPosition,
+        center;
+    background-size: 3.6rem 3.6rem;
     background-repeat: no-repeat;
 }
 
 #exercise-card {
     background-color: $green-400;
-    background-image: url(../../images/icon-exercise.svg);
-    background-position: $backgroundImgPosition; 
+    background-image:
+        url(../../images/icon-exercise.svg),
+        linear-gradient($green-400 50%, $navy-900 50%);
+    background-position:
+        $backgroundImgPosition,
+        center;
+    background-size: 3.6rem 3.6rem;
     background-repeat: no-repeat;
 }
 
 #social-card {
     background-color: $purple-600;
-    background-image: url(../../images/icon-social.svg);
-    background-position: $backgroundImgPosition; 
+    background-image:
+        url(../../images/icon-social.svg),
+        linear-gradient($purple-600 50%, $navy-900 50%);
+    background-position:
+        $backgroundImgPosition,
+        center;
+    background-size: 3.6rem 3.6rem;
     background-repeat: no-repeat;
 }
 
 #self-care-card {
     background-color: $yellow-300;
-    background-image: url(../../images/icon-self-care.svg);
-    background-position: $backgroundImgPosition; 
+    background-image:
+        url(../../images/icon-self-care.svg),
+        linear-gradient($yellow-300 50%, $navy-900 50%);
+    background-position:
+        $backgroundImgPosition,
+        center;
+    background-size: 3.6rem 3.6rem;
     background-repeat: no-repeat;
 }
 
 .attribution { font-size: 0.6875rem; text-align: center; }
 .attribution a { color: hsl(228, 45%, 44%); }
+
+@media ($MOBILE_MAX_WIDTH < width) {
+
+    .container {
+        display: grid;
+        margin: 5rem auto;
+        width: calc(612/768 * 100%);
+        grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+
+    .card {
+        width: 100%;
+    }
+   
+    .frequency-container {
+        width: calc(343/768 * 100%);
+        margin: 0 auto;
+    }
+
+    .user-profile {
+        grid-area: 1 / 1 / span 1 / span 3; 
+    }
+
+    #work-card {
+        grid-area: 2 / 1 / span 1 / span 1;
+    }
+
+    #play-card {
+        grid-area: 2 / 2 / span 1 / span 1;
+    }
+
+    #study-card {
+        grid-area: 2 / 3 / span 1 / span 1; 
+    }
+
+    #exercise-card {
+        grid-area: 3 / 1 / span 1 / span 1;
+    }
+    
+    #social-card {
+        grid-area: 3 / 2/ span 1 / span 1;
+    }
+
+    #self-card-card {
+        grid-area: 3 / 3 / span 1 / span 1;
+    }
+
+    .activity-card-stats * {
+        flex-direction: column;
+    }
+}
+
+@media ($TABLET_MAX_WIDTH < width) {
+     .frequency-container {
+        width: 100%;
+        flex-direction: column;
+        // Need to finish styles
+     }
+}
