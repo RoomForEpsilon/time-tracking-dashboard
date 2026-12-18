@@ -1,0 +1,106 @@
+@use "variables" as v;
+
+@font-face {
+    font-family: Rubik;
+    src: url(../../fonts/Rubik/Rubik-VariableFont_wght.ttf);
+    font-weight: 300 500;
+    font-display: swap;
+}
+
+@function unitlessLineHeight($lineHeight, $fontSize) {
+    @return calc($lineHeight / $fontSize);
+}
+
+@mixin textPreset($fontSize, $fontWeight, $lineHeight) {
+    font-family: Rubik, sans-serif;
+    font-size: calc($fontSize / 16 * 1rem);
+    font-weight: $fontWeight;
+    line-height: unitlessLineHeight($lineHeight, $fontSize);
+    letter-spacing: 0;
+}
+
+// Typography
+@mixin textPreset1 {
+    @include textPreset(
+        $fontSize: 56,
+        $fontWeight: v.$lightFont,
+        $lineHeight: 66
+    );
+}
+
+@mixin textPreset2 {
+    @include textPreset(
+        $fontSize: 40,
+        $fontWeight: v.$lightFont,
+        $lineHeight: 47
+    );
+}
+
+@mixin textPreset3 {
+    @include textPreset(
+        $fontSize: 32,
+        $fontWeight: v.$lightFont,
+        $lineHeight: 38
+    );
+}
+
+@mixin textPreset4 {
+    @include textPreset(
+        $fontSize: 24,
+        $fontWeight: v.$lightFont,
+        $lineHeight: 28
+    );
+}
+
+@mixin textPreset5Medium {
+    @include textPreset(
+        $fontSize: 18,
+        $fontWeight: v.$mediumFont,
+        $lineHeight: 21
+    );
+}
+
+@mixin textPreset5Regular {
+    @include textPreset(
+        $fontSize: 18,
+        $fontWeight: v.$regularFont,
+        $lineHeight: 21
+    );
+}
+
+@mixin textPreset6 {
+    @include textPreset(
+        $fontSize: 15,
+        $fontWeight: v.$regularFont,
+        $lineHeight: 18
+    );
+}
+
+// Typography classes
+.text-preset-1 {
+    @include textPreset1();
+}
+
+.text-preset-2 {
+    @include textPreset2();
+}
+
+.text-preset-3 {
+    @include textPreset3();
+}
+
+.text-preset-4 {
+    @include textPreset4();
+}
+
+.text-preset-5-medium {
+    @include textPreset5Medium();
+}
+
+.text-preset-5-regular {
+    @include textPreset5Regular();
+}
+
+.text-preset-6 {
+    @include textPreset6();
+}

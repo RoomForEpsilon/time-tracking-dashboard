@@ -1,0 +1,92 @@
+@use "variables" as v;
+
+.container {
+    margin-top: 5rem;
+}
+
+.card {
+    width: v.$mobileCardWidth;
+    margin: 0 auto;
+    border-radius: v.$borderRadiusCalc;
+    color: v.$white;
+    background-color: v.$navy-900;
+}
+
+@media (v.$MOBILE_MAX_WIDTH < width) {
+    .container {
+        display: grid;
+        margin: 5rem auto;
+        width: calc(612/768 * 100%);
+        grid-template: auto repeat(2, 1fr) / repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+
+    .card {
+        width: 100%;
+    }
+
+    .user-profile {
+        grid-area: 1 / 1 / span 1 / span 3;
+    }
+
+    #work-card {
+        grid-area: 2 / 1 / span 1 / span 1;
+    }
+
+    #play-card {
+        grid-area: 2 / 2 / span 1 / span 1;
+    }
+
+    #study-card {
+        grid-area: 2 / 3 / span 1 / span 1;
+    }
+
+    #exercise-card {
+        grid-area: 3 / 1 / span 1 / span 1;
+    }
+
+    #social-card {
+        grid-area: 3 / 2 / span 1 / span 1;
+    }
+
+    #self-care-card {
+        grid-area: 3 / 3 / span 1 / span 1;
+    }
+}
+
+@media (v.$TABLET_MAX_WIDTH < width) {
+    .container {
+        grid-template: repeat(2, 1fr) / repeat(4, 1fr);
+        max-width: 70rem;
+        align-items: stretch;
+        gap: 2rem;
+    }
+
+    .user-profile {
+        grid-area: 1 / 1 / span 2 / span 1;
+    }
+
+    #work-card {
+        grid-area: 1 / 2 / span 1 / span 1;
+    }
+
+    #play-card {
+        grid-area: 1 / 3 / span 1 / span 1;
+    }
+
+    #study-card {
+        grid-area: 1 / 4 / span 1 / span 1;
+    }
+
+    #exercise-card {
+        grid-area: 2 / 2 / span 1 / span 1;
+    }
+
+    #social-card {
+        grid-area: 2 / 3 / span 1 / span 1;
+    }
+
+    #self-care-card {
+        grid-area: 2 / 4 / span 1 / span 1;
+    }
+}

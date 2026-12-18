@@ -1,0 +1,130 @@
+@use "variables" as v;
+@use "typography" as t;
+
+.activity-text-preset {
+    @include t.textPreset1;
+
+    @media (v.$MOBILE_MAX_WIDTH >= width) {
+        @include t.textPreset3;
+    }
+}
+
+.activity-card {
+    margin: 1.5rem auto;
+}
+
+.activity-card-decoration {
+    width: 100%;
+    height: 2.375rem;
+    border-radius: v.$borderRadiusCalc v.$borderRadiusCalc 0 0;
+    overflow: hidden;
+}
+
+.activity-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    padding: 1.5rem;
+    background-color: v.$navy-900;
+    border-radius: v.$borderRadiusCalc;
+}
+
+.activity-card-header,
+.activity-card-stats > * {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+}
+
+.activity-card-stats *[hidden] {
+    display: none;
+}
+
+.previous-activity-amount {
+    color: v.$navy-200;
+}
+
+#work-card {
+    background-color: v.$orange-300;
+    background-image:
+        url(../../images/icon-work.svg),
+        linear-gradient(v.$orange-300 50%, v.$navy-900 50%);
+    background-position: v.$backgroundImgPosition;
+    background-size: v.$backgroundSizes;
+    background-repeat: no-repeat;
+}
+
+#play-card {
+    background-color: v.$blue-300;
+    background-image:
+        url(../../images/icon-play.svg),
+        linear-gradient(v.$blue-300 50%, v.$navy-900 50%);
+    background-position: v.$backgroundImgPosition;
+    background-size: v.$backgroundSizes;
+    background-repeat: no-repeat;
+}
+
+#study-card {
+    background-color: v.$pink-400;
+    background-image:
+        url(../../images/icon-study.svg),
+        linear-gradient(v.$pink-400 50%, v.$navy-900 50%);
+    background-position: v.$backgroundImgPosition;
+    background-size: v.$backgroundSizes;
+    background-repeat: no-repeat;
+}
+
+#exercise-card {
+    background-color: v.$green-400;
+    background-image:
+        url(../../images/icon-exercise.svg),
+        linear-gradient(v.$green-400 50%, v.$navy-900 50%);
+    background-position: v.$backgroundImgPosition;
+    background-size: v.$backgroundSizes;
+    background-repeat: no-repeat;
+}
+
+#social-card {
+    background-color: v.$purple-600;
+    background-image:
+        url(../../images/icon-social.svg),
+        linear-gradient(v.$purple-600 50%, v.$navy-900 50%);
+    background-position: v.$backgroundImgPosition;
+    background-size: v.$backgroundSizes;
+    background-repeat: no-repeat;
+}
+
+#self-care-card {
+    background-color: v.$yellow-300;
+    background-image:
+        url(../../images/icon-self-care.svg),
+        linear-gradient(v.$yellow-300 50%, v.$navy-900 50%);
+    background-position: v.$backgroundImgPosition;
+    background-size: v.$backgroundSizes;
+    background-repeat: no-repeat;
+}
+
+@media (v.$MOBILE_MAX_WIDTH < width) {
+    .activity-card {
+        margin: 0 auto;
+    }
+
+    .activity-card-body {
+        // padding: 2rem;
+    }
+
+    .activity-card-stats > * {
+        align-items: flex-start;
+    }
+
+    .activity-card-stats * {
+        flex-direction: column;
+    }
+}
+
+@media (v.$TABLET_MAX_WIDTH < width) {
+    .activity-card-stats {
+        padding-top: 1.5rem;
+    }
+}

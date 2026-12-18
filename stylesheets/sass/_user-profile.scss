@@ -1,0 +1,89 @@
+@use "variables" as v;
+@use "typography" as t;
+
+.user-name-typography {
+    @include t.textPreset4;
+
+    @media (v.$TABLET_MAX_WIDTH < width) {
+        @include t.textPreset2;
+    }
+}
+
+.user-profile {
+    margin: 0 auto;
+}
+
+.user-profile-header {
+    background-color: v.$purple-600;
+    padding: 2rem;
+    display: flex;
+    border-radius: v.$borderRadiusCalc;
+}
+
+.user-avatar {
+    border-radius: 50%;
+    border: 3px solid v.$white;
+    width: v.$avatarSideLength;
+    height: v.$avatarSideLength;
+}
+
+.user-profile-info-container {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    padding-left: 1.5rem;
+    justify-content: center;
+}
+
+.user-profile-info-label {
+    color: v.$navy-200;
+}
+
+.frequency-container {
+    list-style-type: none;
+    display: flex;
+    justify-content: space-around;
+    padding: 1.5rem 0;
+}
+
+.not-focused-text {
+    color: v.$purple-500;
+}
+
+@media (v.$MOBILE_MAX_WIDTH < width) {
+    .user-profile {
+        height: fit-content;
+    }
+
+    .frequency-container {
+        width: calc(343/768 * 100%);
+        margin: 0 auto;
+    }
+}
+
+@media (v.$TABLET_MAX_WIDTH < width) {
+    .user-profile {
+        height: 100%;
+    }
+
+    .user-profile-header {
+        height: calc(354/520 * 100%);
+        flex-direction: column;
+        align-items: start;
+        gap: .5rem;
+    }
+
+    .user-profile-info-container {
+        padding-left: 0;
+        padding-top: 2rem;
+    }
+
+    .frequency-container {
+        padding: 2rem 0 2rem 2rem;
+        justify-content: space-between;
+        gap: 1.25rem;
+        width: 100%;
+        flex-direction: column;
+        // Need to finish styles
+    }
+}

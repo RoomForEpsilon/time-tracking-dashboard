@@ -1,0 +1,45 @@
+// Colors
+$white: #ffffff;
+$black: #000000;
+
+$navy-950: #0e1323;
+$navy-900: #1c204b;
+$navy-800: #33397a;
+$navy-200: #bbc0ff;
+
+$orange-300: #ff8b64;
+
+$purple-700: #7335d2;
+$purple-600: #5747ea;
+$purple-500: #7078c9;
+
+$blue-300: #55c2e6;
+
+$pink-400: #ff5e7d;
+$green-400: #4bcf82;
+$yellow-300: #f1c75b;
+$grey-200: #d8d8d8;
+
+// Breakpoints
+$MOBILE_MAX_WIDTH: 660px;
+$TABLET_MAX_WIDTH: 1024px;
+
+// Font weights
+$lightFont: 300;
+$regularFont: 400;
+$mediumFont: 500;
+
+// Card dimensions
+$mobileCardWidth: calc(327/375 * 100%);
+$borderRadiusCalc: calc(15/16 * 1rem);
+$InverseTallCardAspectRation: calc(160 / 327);
+
+// Avatar
+$avatarSideLength: clamp(
+        4rem, 
+        calc(4rem + (14 / 1060) * (100vw - 375px)),
+        4.875rem);
+
+// Activity backgrounds
+$backgroundImgPosition: top -.45rem right 1rem, center;
+$backgroundSizes: 3.6rem 3.6rem, 100%;
