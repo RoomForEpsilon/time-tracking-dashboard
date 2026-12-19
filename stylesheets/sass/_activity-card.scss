@@ -13,6 +13,14 @@
     margin: 1.5rem auto;
 }
 
+.activity-card:hover,
+.activity-card:focus,
+.activity-card-body:hover,
+.activity-card-body:focus {
+    cursor: pointer;
+    background-color: v.$navy-800;
+}
+
 .activity-card-decoration {
     width: 100%;
     height: 2.375rem;

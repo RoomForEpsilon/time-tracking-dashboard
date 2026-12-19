@@ -46,6 +46,11 @@
     padding: 1.5rem 0;
 }
 
+.frequency-container > li:hover,
+.frequency-container > li:focus {
+    cursor: pointer;
+}
+
 .not-focused-text {
     color: v.$purple-500;
 }
