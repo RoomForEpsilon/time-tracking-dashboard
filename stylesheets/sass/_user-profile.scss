@@ -63,6 +63,14 @@ input {
     border: 0;
 }
 
+.frequency-container > label {
+    text-decoration: underline;
+}
+
+.frequency-container > label.not-selected-text {
+    text-decoration: none;
+}
+
 .frequency-container > label:hover,
 .frequency-container > label:focus,
 .frequency-container > label:has(input:focus-visible) {
