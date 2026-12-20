@@ -64,14 +64,12 @@ input {
 }
 
 .frequency-container > label:hover,
-.frequency-container > label:focus {
-    cursor: pointer;
-}
-
+.frequency-container > label:focus,
 .frequency-container > label:has(input:focus-visible) {
-    
+    cursor: pointer;
     outline: solid v.$navy-800;
     border-radius: v.$borderRadiusCalc;
+    width: min-content;
 }
 
 .not-selected-text {

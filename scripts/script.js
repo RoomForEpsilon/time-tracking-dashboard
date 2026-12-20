@@ -31,39 +31,15 @@ function updateActivityCardInfo(event) {
         if (event.currentTarget === element) {
             if (element.id === "daily-clickable") {
 
-                dailyInfo.forEach( (item) => {
-                    item.hidden = false;
-                });
-                weeklyInfo.forEach( (item) => {
-                    item.hidden = true;
-                });
-                monthlyInfo.forEach( (item) => {
-                    item.hidden = true;
-                });
+                revealDaily();
 
             } else if (element.id === "weekly-clickable") {
 
-                weeklyInfo.forEach( (item) => {
-                    item.hidden = false;
-                });
-                dailyInfo.forEach( (item) => {
-                    item.hidden = true;
-                });
-                monthlyInfo.forEach( (item) => {
-                    item.hidden = true;
-                });
+                revealWeekly();
 
             } else {
 
-                monthlyInfo.forEach( (item) => {
-                    item.hidden = false;
-                });
-                weeklyInfo.forEach( (item) => {
-                    item.hidden = true;
-                });
-                dailyInfo.forEach( (item) => {
-                    item.hidden = true;
-                });
+                revealMonthly();
             }
         } 
     });  
@@ -74,4 +50,28 @@ clickableElements.forEach(element => {
     element.addEventListener("click", setHidden);
     element.addEventListener("click", updateActivityCardInfo);
 });
+
+function changeHiddenActivityCards(daily, weekly, monthly) {
+    dailyInfo.forEach((item) => {
+        item.hidden = daily;
+    });
+    weeklyInfo.forEach((item) => {
+        item.hidden = weekly;
+    });
+    monthlyInfo.forEach((item) => {
+        item.hidden = monthly;
+    });
+}
+
+function revealDaily() {
+    changeHiddenActivityCards(false, true, true); 
+}
+
+function revealWeekly() {
+    changeHiddenActivityCards(true, false, true); 
+}
+
+function revealMonthly() {
+    changeHiddenActivityCards(true, true, false);
+}
 
