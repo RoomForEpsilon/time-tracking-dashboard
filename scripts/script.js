@@ -5,10 +5,6 @@ const dailyInfo = document.querySelectorAll(".daily");
 const weeklyInfo = document.querySelectorAll(".weekly");
 const monthlyInfo = document.querySelectorAll(".monthly");
 
-const dailyClickable = document.getElementById("daily-clickable");
-const weeklyClickable = document.getElementById("weekly-clickable");
-const monthlyClickable = document.getElementById("monthly-clickable"); 
-
 const clickableElements = document.querySelectorAll(".clickable-element");
 
 // This changes the color of the clickable elements (The li in the frequency container)
