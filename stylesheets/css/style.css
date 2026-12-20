@@ -11,12 +11,30 @@ main {
 }
 
 .attribution {
+  max-width: fit-content;
+  margin: 0.5rem auto;
+  padding: 1rem;
+  border-radius: 0.9375rem;
   font-size: 0.6875rem;
   text-align: center;
+  color: #ffffff;
+  background-color: #1c204b;
 }
 
 .attribution a {
-  color: hsl(228, 45%, 44%);
+  color: #bbc0ff;
+}
+
+.attribution:hover,
+.attribution:focus,
+.attribution:focus-visible {
+  background-color: #33397a;
+}
+
+.attribution a:hover,
+.attribution a:focus,
+.attribution a:focus-visible {
+  cursor: pointer;
 }
 
 @font-face {
@@ -202,14 +220,28 @@ main {
   color: #bbc0ff;
 }
 
+input {
+  appearance: none;
+}
+
 .frequency-container {
-  list-style-type: none;
+  border: none;
   display: flex;
   justify-content: space-around;
   padding: 1.5rem 0;
 }
 
-.not-focused-text {
+.frequency-container > label:hover,
+.frequency-container > label:focus {
+  cursor: pointer;
+}
+
+.frequency-container > label:has(input:focus-visible) {
+  outline: solid #33397a;
+  border-radius: 0.9375rem;
+}
+
+.not-selected-text {
   color: #7078c9;
 }
 
@@ -263,6 +295,14 @@ main {
 
 .activity-card {
   margin: 1.5rem auto;
+}
+
+.activity-card:hover,
+.activity-card:focus,
+.activity-card-body:hover,
+.activity-card-body:focus {
+  cursor: pointer;
+  background-color: #33397a;
 }
 
 .activity-card-decoration {

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
   <link rel="stylesheet" href="/stylesheets/css/style.css">
   <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
-  
+  <script src="./scripts/script.js" defer></script> 
   <title>Frontend Mentor | Time tracking dashboard</title>
 </head>
 <body>
@@ -20,15 +20,17 @@
           height="234"
           class="user-avatar">
         <div class="user-profile-info-container">
-          <span class="user-profile-info-label text-preset-6">Report for</span>
-          <span class="user-profile-info-name user-name-typography">Jeremy Robson</span>
+          <h1>
+            <span class="user-profile-info-label text-preset-6">Report for</span>
+            <span class="user-profile-info-name user-name-typography">Jeremy Robson</span>
+          </h1>
         </div>
       </div>
-      <ul class="frequency-container">
-        <li class="text-preset-5-regular not-focused-text">Daily</li>
-        <li class="text-preset-5-regular">Weekly</li>
-        <li class="text-preset-5-regular not-focused-text">Monthly</li>
-      </ul>
+      <fieldset class="frequency-container">
+        <label id="daily-clickable" class="text-preset-5-regular not-selected-text clickable-element"><input type="radio" name="time-duration">Daily</label>
+        <label id="weekly-clickable" class="text-preset-5-regular clickable-element"><input type="radio" name="time-duration">Weekly</label>
+        <label id="monthly-clickable" class="text-preset-5-regular not-selected-text clickable-element"><input type="radio" name="time-duration">Monthly</label>
+      </fieldset>
     </div>
     <!-- Start of Activity Cards -->
       <!-- Work Card -->
@@ -36,7 +38,7 @@
         <div class="activity-card-decoration"></div>
         <div class="activity-card-body">
           <div class="activity-card-header">
-            <div class="activity-card-title text-preset-5-medium">Work</div>
+            <h2 class="activity-card-title text-preset-5-medium">Work</h2>
             <img src="./images/icon-ellipsis.svg" width="21" height="5" alt="">
           </div>
           <div class="activity-card-stats">
@@ -61,7 +63,7 @@
         <div class="activity-card-decoration"></div>
         <div class="activity-card-body">
           <div class="activity-card-header">
-            <div class="activity-card-title text-preset-5-medium">Play</div>
+            <h2 class="activity-card-title text-preset-5-medium">Play</h2>
             <img src="./images/icon-ellipsis.svg" width="21" height="5" alt="">
           </div>
           <div class="activity-card-stats">
@@ -86,7 +88,7 @@
         <div class="activity-card-decoration"></div>
         <div class="activity-card-body">
           <div class="activity-card-header">
-            <div class="activity-card-title text-preset-5-medium">Study</div>
+            <h2 class="activity-card-title text-preset-5-medium">Study</h2>
             <img src="./images/icon-ellipsis.svg" width="21" height="5" alt="">
           </div>
           <div class="activity-card-stats">
@@ -111,7 +113,7 @@
         <div class="activity-card-decoration"></div>
         <div class="activity-card-body">
           <div class="activity-card-header">
-            <div class="activity-card-title text-preset-5-medium">Exercise</div>
+            <h2 class="activity-card-title text-preset-5-medium">Exercise</h2>
             <img src="./images/icon-ellipsis.svg" width="21" height="5" alt="">
           </div>
           <div class="activity-card-stats">
@@ -136,7 +138,7 @@
         <div class="activity-card-decoration"></div>
         <div class="activity-card-body">
           <div class="activity-card-header">
-            <div class="activity-card-title text-preset-5-medium">Social</div>
+            <h2 class="activity-card-title text-preset-5-medium">Social</h2>
             <img src="./images/icon-ellipsis.svg" width="21" height="5" alt="">
           </div>
           <div class="activity-card-stats">
@@ -161,7 +163,7 @@
         <div class="activity-card-decoration"></div>
         <div class="activity-card-body">
           <div class="activity-card-header">
-            <div class="activity-card-title text-preset-5-medium">Self Care</div>
+            <h2 class="activity-card-title text-preset-5-medium">Self Care</h2>
             <img src="./images/icon-ellipsis.svg" width="21" height="5" alt="">
           </div>
           <div class="activity-card-stats">
@@ -182,8 +184,8 @@
       </div>
   </main>
   <footer class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+    Coded by <a href="https://www.frontendmentor.io/profile/RoomForEpsilon" target="_blank">RoomForEpsilon</a>.
   </footer>
 </body>
 </html>
