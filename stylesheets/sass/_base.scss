@@ -12,5 +12,28 @@ main {
     background-color: v.$navy-950;
 }
 
-.attribution { font-size: 0.6875rem; text-align: center; }
-.attribution a { color: hsl(228, 45%, 44%); }
+.attribution { 
+    max-width: fit-content;
+    margin: .5rem auto;
+    padding: 1rem;
+    border-radius: v.$borderRadiusCalc;
+    font-size: 0.6875rem; 
+    text-align: center; 
+    color: v.$white;
+    background-color: v.$navy-900;
+}
+.attribution a { 
+    color: v.$navy-200;
+ }
+
+ .attribution:hover,
+ .attribution:focus,
+ .attribution:focus-visible {
+    background-color: v.$navy-800;
+ }
+
+ .attribution a:hover,
+ .attribution a:focus,
+ .attribution a:focus-visible {
+    cursor: pointer;
+ }

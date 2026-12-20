@@ -39,19 +39,29 @@
     color: v.$navy-200;
 }
 
+input {
+    appearance: none;
+}
+
 .frequency-container {
-    list-style-type: none;
+    border: none;
     display: flex;
     justify-content: space-around;
     padding: 1.5rem 0;
 }
 
-.frequency-container > li:hover,
-.frequency-container > li:focus {
+.frequency-container > label:hover,
+.frequency-container > label:focus {
     cursor: pointer;
 }
 
-.not-focused-text {
+.frequency-container > label:has(input:focus-visible) {
+    
+    outline: solid v.$navy-800;
+    border-radius: v.$borderRadiusCalc;
+}
+
+.not-selected-text {
     color: v.$purple-500;
 }
 
@@ -89,6 +99,5 @@
         gap: 1.25rem;
         width: 100%;
         flex-direction: column;
-        // Need to finish styles
     }
 }
