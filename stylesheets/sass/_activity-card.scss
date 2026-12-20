@@ -11,6 +11,9 @@
 
 .activity-card {
     margin: 1.5rem auto;
+    background-position: v.$backgroundImgPosition;
+    background-size: v.$backgroundSizes;
+    background-repeat: no-repeat;
 }
 
 .activity-card:hover,
@@ -53,73 +56,51 @@
     color: v.$navy-200;
 }
 
-#work-card {
+.work-card {
     background-color: v.$orange-300;
     background-image:
         url(../../images/icon-work.svg),
         linear-gradient(v.$orange-300 50%, v.$navy-900 50%);
-    background-position: v.$backgroundImgPosition;
-    background-size: v.$backgroundSizes;
-    background-repeat: no-repeat;
 }
 
-#play-card {
+.play-card {
     background-color: v.$blue-300;
     background-image:
         url(../../images/icon-play.svg),
         linear-gradient(v.$blue-300 50%, v.$navy-900 50%);
-    background-position: v.$backgroundImgPosition;
-    background-size: v.$backgroundSizes;
-    background-repeat: no-repeat;
 }
 
-#study-card {
+.study-card {
     background-color: v.$pink-400;
     background-image:
         url(../../images/icon-study.svg),
         linear-gradient(v.$pink-400 50%, v.$navy-900 50%);
-    background-position: v.$backgroundImgPosition;
-    background-size: v.$backgroundSizes;
-    background-repeat: no-repeat;
 }
 
-#exercise-card {
+.exercise-card {
     background-color: v.$green-400;
     background-image:
         url(../../images/icon-exercise.svg),
         linear-gradient(v.$green-400 50%, v.$navy-900 50%);
-    background-position: v.$backgroundImgPosition;
-    background-size: v.$backgroundSizes;
-    background-repeat: no-repeat;
 }
 
-#social-card {
+.social-card {
     background-color: v.$purple-600;
     background-image:
         url(../../images/icon-social.svg),
         linear-gradient(v.$purple-600 50%, v.$navy-900 50%);
-    background-position: v.$backgroundImgPosition;
-    background-size: v.$backgroundSizes;
-    background-repeat: no-repeat;
 }
 
-#self-care-card {
+.self-care-card {
     background-color: v.$yellow-300;
     background-image:
         url(../../images/icon-self-care.svg),
         linear-gradient(v.$yellow-300 50%, v.$navy-900 50%);
-    background-position: v.$backgroundImgPosition;
-    background-size: v.$backgroundSizes;
-    background-repeat: no-repeat;
 }
 
 @media (v.$MOBILE_MAX_WIDTH < width) {
     .activity-card {
         margin: 0 auto;
-    }
-
-    .activity-card-body {
-        // padding: 2rem;
     }
 
     .activity-card-stats > * {

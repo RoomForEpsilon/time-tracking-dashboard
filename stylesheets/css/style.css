@@ -307,6 +307,9 @@ input {
 
 .activity-card {
   margin: 1.5rem auto;
+  background-position: top -0.45rem right 1rem, center;
+  background-size: 3.6rem 3.6rem, 100%;
+  background-repeat: no-repeat;
 }
 
 .activity-card:hover,
@@ -349,52 +352,34 @@ input {
   color: #bbc0ff;
 }
 
-#work-card {
+.work-card {
   background-color: #ff8b64;
   background-image: url(../../images/icon-work.svg), linear-gradient(#ff8b64 50%, #1c204b 50%);
-  background-position: top -0.45rem right 1rem, center;
-  background-size: 3.6rem 3.6rem, 100%;
-  background-repeat: no-repeat;
 }
 
-#play-card {
+.play-card {
   background-color: #55c2e6;
   background-image: url(../../images/icon-play.svg), linear-gradient(#55c2e6 50%, #1c204b 50%);
-  background-position: top -0.45rem right 1rem, center;
-  background-size: 3.6rem 3.6rem, 100%;
-  background-repeat: no-repeat;
 }
 
-#study-card {
+.study-card {
   background-color: #ff5e7d;
   background-image: url(../../images/icon-study.svg), linear-gradient(#ff5e7d 50%, #1c204b 50%);
-  background-position: top -0.45rem right 1rem, center;
-  background-size: 3.6rem 3.6rem, 100%;
-  background-repeat: no-repeat;
 }
 
-#exercise-card {
+.exercise-card {
   background-color: #4bcf82;
   background-image: url(../../images/icon-exercise.svg), linear-gradient(#4bcf82 50%, #1c204b 50%);
-  background-position: top -0.45rem right 1rem, center;
-  background-size: 3.6rem 3.6rem, 100%;
-  background-repeat: no-repeat;
 }
 
-#social-card {
+.social-card {
   background-color: #5747ea;
   background-image: url(../../images/icon-social.svg), linear-gradient(#5747ea 50%, #1c204b 50%);
-  background-position: top -0.45rem right 1rem, center;
-  background-size: 3.6rem 3.6rem, 100%;
-  background-repeat: no-repeat;
 }
 
-#self-care-card {
+.self-care-card {
   background-color: #f1c75b;
   background-image: url(../../images/icon-self-care.svg), linear-gradient(#f1c75b 50%, #1c204b 50%);
-  background-position: top -0.45rem right 1rem, center;
-  background-size: 3.6rem 3.6rem, 100%;
-  background-repeat: no-repeat;
 }
 
 @media (660px < width) {
