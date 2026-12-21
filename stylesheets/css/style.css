@@ -283,6 +283,8 @@ input {
   background-position: top -0.45rem right 1rem, center;
   background-size: 3.6rem 3.6rem, 100%;
   background-repeat: no-repeat;
+  background-color: var(--activityCardColor);
+  background-image: var(--activityCardURL), linear-gradient(var(--activityCardColor) 50%, #1c204b 50%);
 }
 
 .activity-card:hover,
@@ -326,33 +328,33 @@ input {
 }
 
 .work-card {
-  background-color: #ff8b64;
-  background-image: url(../../images/icon-work.svg), linear-gradient(#ff8b64 50%, #1c204b 50%);
+  --activityCardColor: #ff8b64;
+  --activityCardURL: url(../../images/icon-work.svg);
 }
 
 .play-card {
-  background-color: #55c2e6;
-  background-image: url(../../images/icon-play.svg), linear-gradient(#55c2e6 50%, #1c204b 50%);
+  --activityCardColor: #55c2e6;
+  --activityCardURL: url(../../images/icon-play.svg);
 }
 
 .study-card {
-  background-color: #ff5e7d;
-  background-image: url(../../images/icon-study.svg), linear-gradient(#ff5e7d 50%, #1c204b 50%);
+  --activityCardColor: #ff5e7d;
+  --activityCardURL: url(../../images/icon-study.svg);
 }
 
 .exercise-card {
-  background-color: #4bcf82;
-  background-image: url(../../images/icon-exercise.svg), linear-gradient(#4bcf82 50%, #1c204b 50%);
+  --activityCardColor: #4bcf82;
+  --activityCardURL: url(../../images/icon-exercise.svg);
 }
 
 .social-card {
-  background-color: #5747ea;
-  background-image: url(../../images/icon-social.svg), linear-gradient(#5747ea 50%, #1c204b 50%);
+  --activityCardColor: #5747ea;
+  --activityCardURL: url(../../images/icon-social.svg);
 }
 
 .self-care-card {
-  background-color: #f1c75b;
-  background-image: url(../../images/icon-self-care.svg), linear-gradient(#f1c75b 50%, #1c204b 50%);
+  --activityCardColor: #f1c75b;
+  --activityCardURL: url(../../images/icon-self-care.svg);
 }
 
 @media (660px < width) {
@@ -361,8 +363,6 @@ input {
   }
   .activity-card-stats > * {
     align-items: flex-start;
-  }
-  .activity-card-stats * {
     flex-direction: column;
   }
 }
