@@ -26,6 +26,18 @@ Users should be able to:
 - See hover states for all interactive elements on the page
 - Switch between viewing Daily, Weekly, and Monthly stats
 
+- View the optimal layout for the site depending ontheir device's screen size
+
+This goal was easy to achieve, since it's one of the central goals of the building responsive layouts learning paths.  Using media queries is the main tool for the job.
+
+- See hover states for all interactive elements on the page 
+
+I just used the :hover, :focus, and :focus-visible properties to style those element.
+
+- Switch between viewing Daily, Weekly, and Monthly stats
+
+My initial solution to the problem was to use a linked list to organize them, and I added an event lister to switch which cards were hidden.  After receiving feedback, I switch the liked list to radio buttons to utilize their build in functions for screen readers.
+
 ### Screenshot
 
 ![screenshot](./images/screenshot.png)
