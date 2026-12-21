@@ -7,6 +7,8 @@ const monthlyInfo = document.querySelectorAll(".monthly");
 
 const clickableElements = document.querySelectorAll(".clickable-element");
 
+const visuallyHidden = document.querySelector(".visually-hidden");
+
 // This changes the color of the clickable elements (The li in the frequency container)
 function setHidden(event) {
     clickableElements.forEach(element => {
@@ -25,17 +27,15 @@ function setHidden(event) {
 function updateActivityCardInfo(event) {
     clickableElements.forEach(element => {
         if (event.currentTarget === element) {
-            if (element.id === "daily-clickable") {
-
+            if (element.id === "daily-clickable") {         
                 revealDaily();
-
+                changeVisuallyHiddenMessage(element);
             } else if (element.id === "weekly-clickable") {
-
                 revealWeekly();
-
-            } else {
-
-                revealMonthly();
+                changeVisuallyHiddenMessage(element);
+            } else {                                        
+                revealMonthly(); 
+                changeVisuallyHiddenMessage(element);
             }
         } 
     });  
@@ -69,5 +69,18 @@ function revealWeekly() {
 
 function revealMonthly() {
     changeHiddenActivityCards(true, true, false);
+}
+
+
+
+function changeVisuallyHiddenMessage(chosenClickableElement) {
+    let message = " information is displayed";
+    if (chosenClickableElement.id === "daily-clickable") {
+        visuallyHidden.textContent = "Daily" + message;
+    } else if (chosenClickableElement.id === "weekly-clickable") {
+        visuallyHidden.textContent = "Weekly" + message;
+    } else {
+        visuallyHidden.textContent = "Monthly" + message;
+    }
 }
 

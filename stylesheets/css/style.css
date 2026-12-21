@@ -232,7 +232,8 @@ input {
   position: relative;
 }
 
-.frequency-container legend {
+.frequency-container legend,
+.visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
