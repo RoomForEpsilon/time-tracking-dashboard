@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
   <link rel="stylesheet" href="stylesheets/css/style.css">
   <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
-  <script src="./scripts/script.js" defer></script> 
+  <script src="scripts/script.js" defer></script>
+  <script src="scripts/populateCards.js" type="module" defer></script>
+  <script src="scripts/repopulateCards.js" type="module"></script>
   <title>Frontend Mentor | Time tracking dashboard</title>
 </head>
 <body>
@@ -13,10 +15,10 @@
     <!-- User Profile -->
     <div class="user-profile card">
       <div class="user-profile-header">
-        <img 
-          src="./images/image-jeremy.png" 
-          alt="" 
-          width="234" 
+        <img
+          src="./images/image-jeremy.png"
+          alt=""
+          width="234"
           height="234"
           class="user-avatar">
         <div class="user-profile-info-container">
@@ -29,164 +31,174 @@
       <fieldset class="frequency-container">
         <legend>Select a time duration to display</legend>
         <p class="visually-hidden" role="status">Weekly information is displayed</p>
-        <label id="daily-clickable" class="text-preset-5-regular not-selected-text clickable-element"><input type="radio" name="time-duration">Daily</label>
-        <label id="weekly-clickable" class="text-preset-5-regular clickable-element"><input type="radio" name="time-duration" checked>Weekly</label>
-        <label id="monthly-clickable" class="text-preset-5-regular not-selected-text clickable-element"><input type="radio" name="time-duration">Monthly</label>
+        <label id="daily-clickable" class="text-preset-5-regular not-selected-text clickable-element" ><input type="radio" name="time-duration" value="daily">Daily</label>
+        <label id="weekly-clickable" class="text-preset-5-regular clickable-element"><input type="radio" name="time-duration" value="weekly" checked>Weekly</label>
+        <label id="monthly-clickable" class="text-preset-5-regular not-selected-text clickable-element" ><input type="radio" value="monthly"name="time-duration">Monthly</label>
       </fieldset>
     </div>
     <!-- Start of Activity Cards -->
-      <!-- Work Card -->
-      <div class="activity-card work-card card">
-        <div class="activity-card-decoration"></div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-card-title text-preset-5-medium">Work</h2>
-            <img src="./images/icon-ellipsis.svg" width="21" height="5" alt="">
+    <!-- Work Card -->
+    <!-- <div class="activity-card work-card card">
+      <div class="activity-card-decoration"></div>
+      <div class="activity-card-body">
+        <div class="activity-card-header">
+          <h2 class="activity-card-title text-preset-5-medium">Work</h2>
+          <img src="./images/icon-ellipsis.svg" width="21" height="5" alt="">
+        </div>
+        <div class="activity-card-stats">
+          <div class="daily" hidden>
+            <span class="activity-amount activity-text-preset">5hrs</span>
+            <span class="previous-activity-amount text-preset-6">Previous - 7hrs</span>
           </div>
-          <div class="activity-card-stats">
-            <div class="daily" hidden>
-              <span class="activity-amount activity-text-preset">5hrs</span> <!-- daily -->
-              <span class="previous-activity-amount text-preset-6">Previous - 7hrs</span> <!-- daily -->
-            </div>
-            <div class="weekly">
-              <span class="activity-amount activity-text-preset">32hrs</span> <!-- weekly -->
-              <span class="previous-activity-amount text-preset-6">Previous - 36hrs</span> <!-- weekly -->
-            </div>
-            <div class="monthly" hidden>
-              <span class="activity-amount activity-text-preset">103hrs</span> <!-- monthly -->
-              <span class="previous-activity-amount text-preset-6">Previous - 128hrs</span> <!-- monthly --> 
-            </div>
+          <div class="weekly">
+            <span class="activity-amount activity-text-preset">32hrs</span>
+            <span class="previous-activity-amount text-preset-6">Previous - 36hrs</span>
+          </div>
+          <div class="monthly" hidden>
+            <span class="activity-amount activity-text-preset">103hrs</span>
+            <span class="previous-activity-amount text-preset-6">Previous - 128hrs</span>
           </div>
         </div>
       </div>
-      
-      <!-- Play Card -->
-      <div class="activity-card play-card card">
-        <div class="activity-card-decoration"></div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-card-title text-preset-5-medium">Play</h2>
-            <img src="./images/icon-ellipsis.svg" width="21" height="5" alt="">
-          </div>
-          <div class="activity-card-stats">
-            <div class="daily" hidden>
-              <span class="activity-amount activity-text-preset">1hr</span> <!-- daily -->
-              <span class="previous-activity-amount text-preset-6">Previous - 2hrs</span> <!-- daily -->
-            </div>
-            <div class="weekly">
-              <span class="activity-amount activity-text-preset">10hrs</span> <!-- weekly -->
-              <span class="previous-activity-amount text-preset-6">Previous - 8hrs</span> <!-- weekly -->
-            </div>
-            <div class="monthly" hidden>
-              <span class="activity-amount activity-text-preset">23hrs</span> <!-- monthly -->
-              <span class="previous-activity-amount text-preset-6">Previous - 29hrs</span> <!-- monthly -->
-            </div>
-          </div>
-        </div>
-      </div>
+    </div> -->
 
-      <!-- Study Card -->
-      <div class="activity-card study-card card">
-        <div class="activity-card-decoration"></div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-card-title text-preset-5-medium">Study</h2>
-            <img src="./images/icon-ellipsis.svg" width="21" height="5" alt="">
+    <!-- Play Card -->
+    <!--
+    <div class="activity-card play-card card">
+      <div class="activity-card-decoration"></div>
+      <div class="activity-card-body">
+        <div class="activity-card-header">
+          <h2 class="activity-card-title text-preset-5-medium">Play</h2>
+          <img src="./images/icon-ellipsis.svg" width="21" height="5" alt="">
+        </div>
+        <div class="activity-card-stats">
+          <div class="daily" hidden>
+            <span class="activity-amount activity-text-preset">1hr</span>
+            <span class="previous-activity-amount text-preset-6">Previous - 2hrs</span>
           </div>
-          <div class="activity-card-stats">
-            <div class="daily" hidden>
-              <span class="activity-amount activity-text-preset">0hrs</span> <!-- daily -->
-              <span class="previous-activity-amount text-preset-6">Previous - 1hr</span> <!-- daily -->
-            </div>
-            <div class="weekly">
-              <span class="activity-amount activity-text-preset">4hrs</span> <!-- weekly -->
-              <span class="previous-activity-amount text-preset-6">Previous - 7hrs</span> <!-- weekly -->
-            </div>
-            <div class="monthly" hidden>
-              <span class="activity-amount activity-text-preset">13hrs</span> <!-- monthly -->
-              <span class="previous-activity-amount text-preset-6">Previous - 19hrs</span> <!-- monthly -->
-            </div>
+          <div class="weekly">
+            <span class="activity-amount activity-text-preset">10hrs</span>
+            <span class="previous-activity-amount text-preset-6">Previous - 8hrs</span>
+          </div>
+          <div class="monthly" hidden>
+            <span class="activity-amount activity-text-preset">23hrs</span>
+            <span class="previous-activity-amount text-preset-6">Previous - 29hrs</span>
           </div>
         </div>
       </div>
+    </div>
+    -->
 
-      <!-- Exercise Card -->
-      <div class="activity-card exercise-card card">
-        <div class="activity-card-decoration"></div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-card-title text-preset-5-medium">Exercise</h2>
-            <img src="./images/icon-ellipsis.svg" width="21" height="5" alt="">
+    <!-- Study Card -->
+    <!--
+    <div class="activity-card study-card card">
+      <div class="activity-card-decoration"></div>
+      <div class="activity-card-body">
+        <div class="activity-card-header">
+          <h2 class="activity-card-title text-preset-5-medium">Study</h2>
+          <img src="./images/icon-ellipsis.svg" width="21" height="5" alt="">
+        </div>
+        <div class="activity-card-stats">
+          <div class="daily" hidden>
+            <span class="activity-amount activity-text-preset">0hrs</span>
+            <span class="previous-activity-amount text-preset-6">Previous - 1hr</span>
           </div>
-          <div class="activity-card-stats">
-            <div class="daily" hidden>
-              <span class="activity-amount activity-text-preset">1hr</span> <!-- daily -->
-              <span class="previous-activity-amount text-preset-6">Previous - 1hr</span> <!-- daily -->
-            </div>
-            <div class="weekly">
-              <span class="activity-amount activity-text-preset">4hrs</span> <!-- weekly -->
-              <span class="previous-activity-amount text-preset-6">Previous - 5hrs</span> <!-- weekly -->
-            </div>
-            <div class="monthly" hidden>
-              <span class="activity-amount activity-text-preset">11hrs</span> <!-- monthly -->
-              <span class="previous-activity-amount text-preset-6">Previous - 18hrs</span> <!-- monthly -->
-            </div>
+          <div class="weekly">
+            <span class="activity-amount activity-text-preset">4hrs</span>
+            <span class="previous-activity-amount text-preset-6">Previous - 7hrs</span>
+          </div>
+          <div class="monthly" hidden>
+            <span class="activity-amount activity-text-preset">13hrs</span>
+            <span class="previous-activity-amount text-preset-6">Previous - 19hrs</span>
           </div>
         </div>
       </div>
+    </div>
+    -->
 
-      <!-- Social Card -->
-      <div class="activity-card social-card card">
-        <div class="activity-card-decoration"></div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-card-title text-preset-5-medium">Social</h2>
-            <img src="./images/icon-ellipsis.svg" width="21" height="5" alt="">
+    <!-- Exercise Card -->
+    <!--
+    <div class="activity-card exercise-card card">
+      <div class="activity-card-decoration"></div>
+      <div class="activity-card-body">
+        <div class="activity-card-header">
+          <h2 class="activity-card-title text-preset-5-medium">Exercise</h2>
+          <img src="./images/icon-ellipsis.svg" width="21" height="5" alt="">
+        </div>
+        <div class="activity-card-stats">
+          <div class="daily" hidden>
+            <span class="activity-amount activity-text-preset">1hr</span>
+            <span class="previous-activity-amount text-preset-6">Previous - 1hr</span>
           </div>
-          <div class="activity-card-stats">
-            <div class="daily" hidden>
-              <span class="activity-amount activity-text-preset">1hr</span> <!-- daily -->
-              <span class="previous-activity-amount text-preset-6">Previous - 3hrs</span> <!-- daily -->
-            </div>
-            <div class="weekly">
-              <span class="activity-amount activity-text-preset">5hrs</span> <!-- weekly -->
-              <span class="previous-activity-amount text-preset-6">Previous - 10hrs</span> <!-- weekly -->
-            </div>
-            <div class="monthly" hidden>
-              <span class="activity-amount activity-text-preset">21hrs</span> <!-- monthly -->
-              <span class="previous-activity-amount text-preset-6">Previous - 23hrs</span> <!-- monthly -->
-            </div>
+          <div class="weekly">
+            <span class="activity-amount activity-text-preset">4hrs</span>
+            <span class="previous-activity-amount text-preset-6">Previous - 5hrs</span>
+          </div>
+          <div class="monthly" hidden>
+            <span class="activity-amount activity-text-preset">11hrs</span>
+            <span class="previous-activity-amount text-preset-6">Previous - 18hrs</span>
           </div>
         </div>
       </div>
+    </div>
+    -->
 
-      <!-- Self Care Card -->
-      <div class="activity-card self-care-card card">
-        <div class="activity-card-decoration"></div>
-        <div class="activity-card-body">
-          <div class="activity-card-header">
-            <h2 class="activity-card-title text-preset-5-medium">Self Care</h2>
-            <img src="./images/icon-ellipsis.svg" width="21" height="5" alt="">
+    <!-- Social Card -->
+    <!--
+    <div class="activity-card social-card card">
+      <div class="activity-card-decoration"></div>
+      <div class="activity-card-body">
+        <div class="activity-card-header">
+          <h2 class="activity-card-title text-preset-5-medium">Social</h2>
+          <img src="./images/icon-ellipsis.svg" width="21" height="5" alt="">
+        </div>
+        <div class="activity-card-stats">
+          <div class="daily" hidden>
+            <span class="activity-amount activity-text-preset">1hr</span>
+            <span class="previous-activity-amount text-preset-6">Previous - 3hrs</span>
           </div>
-          <div class="activity-card-stats">
-            <div class="daily" hidden>
-              <span class="activity-amount activity-text-preset">0hrs</span> <!-- daily -->
-              <span class="previous-activity-amount text-preset-6">Previous - 1hr</span> <!-- daily -->
-            </div>
-            <div class="weekly">
-              <span class="activity-amount activity-text-preset">2hrs</span> <!-- weekly -->
-              <span class="previous-activity-amount text-preset-6">Previous - 2hrs</span> <!-- weekly -->
-            </div>
-            <div class="monthly" hidden>
-              <span class="activity-amount activity-text-preset">7hrs</span> <!-- monthly -->
-              <span class="previous-activity-amount text-preset-6">Previous - 11hrs</span> <!-- monthly -->
-            </div>
+          <div class="weekly">
+            <span class="activity-amount activity-text-preset">5hrs</span>
+            <span class="previous-activity-amount text-preset-6">Previous - 10hrs</span>
+          </div>
+          <div class="monthly" hidden>
+            <span class="activity-amount activity-text-preset">21hrs</span>
+            <span class="previous-activity-amount text-preset-6">Previous - 23hrs</span>
           </div>
         </div>
       </div>
+    </div>
+    -->
+
+    <!-- Self Care Card -->
+    <!--
+    <div class="activity-card self-care-card card">
+      <div class="activity-card-decoration"></div>
+      <div class="activity-card-body">
+        <div class="activity-card-header">
+          <h2 class="activity-card-title text-preset-5-medium">Self Care</h2>
+          <img src="./images/icon-ellipsis.svg" width="21" height="5" alt="">
+        </div>
+        <div class="activity-card-stats">
+          <div class="daily" hidden>
+            <span class="activity-amount activity-text-preset">0hrs</span>
+            <span class="previous-activity-amount text-preset-6">Previous - 1hr</span>
+          </div>
+          <div class="weekly">
+            <span class="activity-amount activity-text-preset">2hrs</span>
+            <span class="previous-activity-amount text-preset-6">Previous - 2hrs</span>
+          </div>
+          <div class="monthly" hidden>
+            <span class="activity-amount activity-text-preset">7hrs</span>
+            <span class="previous-activity-amount text-preset-6">Previous - 11hrs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    -->
   </main>
   <footer class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>.
     Coded by <a href="https://www.frontendmentor.io/profile/RoomForEpsilon" target="_blank">RoomForEpsilon</a>.
   </footer>
 </body>
